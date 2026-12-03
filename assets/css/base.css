@@ -27578,6 +27578,14 @@
             right: 0.35rem;
             z-index: 1;
         }
+        .match-detail-page .match-bench-panel.is-game-card[data-match-panel="kamptropp"].is-collapsed .match-bench-topline::after,
+        #kampdetaljer-info .match-bench-panel.is-game-card[data-match-panel="kamptropp"].is-collapsed .match-bench-topline::after,
+        .match-detail-page .match-bench-panel.is-game-card[data-match-panel="oppstilling"].is-collapsed .match-bench-topline::after,
+        #kampdetaljer-info .match-bench-panel.is-game-card[data-match-panel="oppstilling"].is-collapsed .match-bench-topline::after,
+        .match-detail-page .match-game-plan-panel.is-game-card[data-match-panel="kampplan"].is-collapsed .match-game-plan-topline::after,
+        #kampdetaljer-info .match-game-plan-panel.is-game-card[data-match-panel="kampplan"].is-collapsed .match-game-plan-topline::after {
+            content: none;
+        }
         .match-detail-page .match-bench-panel.is-game-card .match-detail-squad-body {
             padding: 0.35rem 0.1rem 0.2rem;
         }
