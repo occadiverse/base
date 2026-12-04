@@ -27356,6 +27356,12 @@
             color: rgba(255, 233, 168, 0.7);
             font-size: 0.68rem;
         }
+        .match-detail-page .match-coach-notes-panel.is-game-card.is-collapsed .match-game-card-teaser,
+        .match-detail-page .match-subs-panel.is-game-card.is-collapsed .match-game-card-teaser,
+        .match-detail-page .match-opponent-info-panel.is-game-card.is-collapsed .match-game-card-teaser {
+            font-size: 0.72rem;
+            line-height: 1.2;
+        }
         :is(.match-detail-page, .training-session-page) .is-game-card-secondary.is-collapsed .match-game-card-icon,
         :is(.match-detail-page, .training-session-page) .is-game-card-secondary.is-collapsed .match-coach-notes-mark,
         :is(.match-detail-page, .training-session-page) .is-game-card-secondary.is-collapsed .match-subs-playing-time-mark,
@@ -27583,7 +27589,15 @@
         .match-detail-page .match-bench-panel.is-game-card[data-match-panel="oppstilling"].is-collapsed .match-bench-topline::after,
         #kampdetaljer-info .match-bench-panel.is-game-card[data-match-panel="oppstilling"].is-collapsed .match-bench-topline::after,
         .match-detail-page .match-game-plan-panel.is-game-card[data-match-panel="kampplan"].is-collapsed .match-game-plan-topline::after,
-        #kampdetaljer-info .match-game-plan-panel.is-game-card[data-match-panel="kampplan"].is-collapsed .match-game-plan-topline::after {
+        #kampdetaljer-info .match-game-plan-panel.is-game-card[data-match-panel="kampplan"].is-collapsed .match-game-plan-topline::after,
+        .match-detail-page .match-stats-panel.is-game-card.is-collapsed .match-stats-topline::after,
+        #kampdetaljer-info .match-stats-panel.is-game-card.is-collapsed .match-stats-topline::after,
+        .match-detail-page .match-coach-notes-panel.is-game-card.is-collapsed .match-coach-notes-topline::after,
+        #kampdetaljer-info .match-coach-notes-panel.is-game-card.is-collapsed .match-coach-notes-topline::after,
+        .match-detail-page .match-subs-panel.is-game-card.is-collapsed .match-subs-topline::after,
+        #kampdetaljer-info .match-subs-panel.is-game-card.is-collapsed .match-subs-topline::after,
+        .match-detail-page .match-opponent-info-panel.is-game-card.is-collapsed .match-opponent-info-topline::after,
+        #kampdetaljer-info .match-opponent-info-panel.is-game-card.is-collapsed .match-opponent-info-topline::after {
             content: none;
         }
         .match-detail-page .match-bench-panel.is-game-card .match-detail-squad-body {
@@ -27594,6 +27608,20 @@
         .match-detail-page .match-bench-panel.is-game-card[data-match-panel="kamptropp"] .match-bench-topline:hover,
         #kampdetaljer-info .match-bench-panel.is-game-card[data-match-panel="kamptropp"] .match-bench-topline,
         #kampdetaljer-info .match-bench-panel.is-game-card[data-match-panel="kamptropp"] .match-bench-topline:hover {
+            margin-bottom: 0;
+        }
+        .match-detail-page .match-bench-panel.is-game-card[data-match-panel="oppstilling"].is-collapsed .match-bench-topline,
+        #kampdetaljer-info .match-bench-panel.is-game-card[data-match-panel="oppstilling"].is-collapsed .match-bench-topline,
+        .match-detail-page .match-game-plan-panel.is-game-card[data-match-panel="kampplan"].is-collapsed .match-game-plan-topline,
+        #kampdetaljer-info .match-game-plan-panel.is-game-card[data-match-panel="kampplan"].is-collapsed .match-game-plan-topline,
+        .match-detail-page .match-stats-panel.is-game-card.is-collapsed .match-stats-topline,
+        #kampdetaljer-info .match-stats-panel.is-game-card.is-collapsed .match-stats-topline,
+        .match-detail-page .match-coach-notes-panel.is-game-card.is-collapsed .match-coach-notes-topline,
+        #kampdetaljer-info .match-coach-notes-panel.is-game-card.is-collapsed .match-coach-notes-topline,
+        .match-detail-page .match-subs-panel.is-game-card.is-collapsed .match-subs-topline,
+        #kampdetaljer-info .match-subs-panel.is-game-card.is-collapsed .match-subs-topline,
+        .match-detail-page .match-opponent-info-panel.is-game-card.is-collapsed .match-opponent-info-topline,
+        #kampdetaljer-info .match-opponent-info-panel.is-game-card.is-collapsed .match-opponent-info-topline {
             margin-bottom: 0;
         }
         .match-detail-page .match-bench-panel.is-game-card[data-match-panel="kamptropp"] .match-detail-squad-body {
