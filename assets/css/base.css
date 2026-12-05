@@ -7673,9 +7673,28 @@
         #view-statistikk .stats-clash-panel .match-bench-topline:hover {
             background: transparent;
             border-bottom: 0;
-            margin-bottom: 0.85rem;
+            border-radius: 0;
+            margin: 0 0 0.85rem;
+            min-height: 0;
             overflow: visible;
-            padding-bottom: 0.7rem;
+            padding: 0.15rem 1.45rem 0.4rem 0.1rem;
+        }
+        #view-statistikk .stats-clash-panel .match-bench-topline::before {
+            border-bottom: 2px solid #ffe9a8;
+            border-right: 2px solid #ffe9a8;
+            content: "";
+            height: 0.42rem;
+            pointer-events: none;
+            position: absolute;
+            right: 0.35rem;
+            top: 0.95rem;
+            transform: rotate(45deg);
+            width: 0.42rem;
+            z-index: 4;
+        }
+        #view-statistikk .stats-clash-panel.is-collapsed .match-bench-topline::before {
+            top: 1.05rem;
+            transform: rotate(-45deg);
         }
         #view-statistikk .stats-clash-panel .match-bench-topline::after {
             background: linear-gradient(
@@ -7696,10 +7715,18 @@
             right: 0.35rem;
             z-index: 1;
         }
+        #view-statistikk .stats-clash-panel.is-collapsed .match-bench-topline,
+        #view-statistikk .stats-clash-panel.is-collapsed .match-bench-topline:hover {
+            margin-bottom: 0;
+            padding-bottom: 0.36rem;
+        }
+        #view-statistikk .stats-clash-panel.is-collapsed .match-bench-topline::after {
+            content: none;
+        }
         #view-statistikk .stats-clash-panel .match-bench-heading {
             align-items: center;
-            gap: 0.55rem;
-            min-height: 2.65rem;
+            gap: 0.65rem;
+            min-height: 0;
             min-width: 0;
             padding-left: 0.05rem;
             position: relative;
@@ -7717,15 +7744,15 @@
                 drop-shadow(0 3px 0 #6b4a0c)
                 drop-shadow(0 0 12px rgba(245, 197, 66, 0.55));
             flex: 0 0 auto;
-            height: 3.25rem;
+            height: 2.15rem;
             justify-content: center;
-            margin: -0.25rem 0 -0.5rem;
-            transform: rotate(-10deg);
+            margin: 0;
+            transform: translateY(0.06rem) rotate(-10deg);
             transform-origin: 50% 55%;
-            width: 3.25rem;
+            width: 2.15rem;
         }
         #view-statistikk .stats-clash-panel .stats-clash-heading-mark i {
-            font-size: 2.35rem;
+            font-size: 1.45rem;
             line-height: 1;
             text-shadow:
                 -1px 0 0 #fffdf5,
@@ -7744,45 +7771,45 @@
             display: none;
         }
         #view-statistikk .stats-clash-panel.is-collapsed .stats-panel-teaser {
-            color: rgba(255, 240, 196, 0.78);
+            color: rgba(255, 233, 168, 0.78);
             display: block;
             font-size: 0.72rem;
             font-weight: 700;
-            letter-spacing: 0.01em;
-            line-height: 1.3;
+            letter-spacing: 0.04em;
+            line-height: 1.2;
             margin: 0;
-            overflow-wrap: anywhere;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
             text-transform: none;
-            white-space: normal;
+            white-space: nowrap;
         }
         #view-statistikk .stats-clash-panel .match-bench-heading h3 {
-            color: #ffe9a8;
+            color: #fffdf5;
             flex: 1 1 auto;
-            font-size: clamp(1.32rem, 3.7vw, 1.58rem);
+            font-size: 1.16rem;
             font-weight: 950;
-            letter-spacing: 0.08em;
-            line-height: 1;
+            letter-spacing: 0.04em;
+            line-height: 1.15;
             margin: 0;
             min-width: 0;
             overflow: hidden;
             text-overflow: ellipsis;
-            text-shadow:
-                0 1px 0 rgba(255, 253, 245, 0.28),
-                0 2px 0 rgba(10, 26, 48, 0.55),
-                0 3px 0 rgba(122, 86, 8, 0.35),
-                0 0 18px rgba(255, 214, 102, 0.28);
+            text-shadow: 0 1px 0 rgba(10, 26, 48, 0.4);
             text-transform: uppercase;
             white-space: nowrap;
         }
-        @container stats-clash-panel (max-width: 24rem) {
+        @media (min-width: 768px) {
             #view-statistikk .stats-clash-panel .match-bench-heading h3 {
-                letter-spacing: 0;
+                font-size: 1.28rem;
+                letter-spacing: 0.05em;
             }
-            #view-statistikk [data-stats-panel="sesongkaaringer"] .match-bench-heading h3 {
-                font-size: 1.18rem;
+            #view-statistikk .stats-clash-panel .stats-clash-heading-mark {
+                height: 2.4rem;
+                width: 2.4rem;
             }
-            #view-statistikk [data-stats-panel="aretskaaringer"] .match-bench-heading h3 {
-                font-size: 1.22rem;
+            #view-statistikk .stats-clash-panel .stats-clash-heading-mark i {
+                font-size: 1.65rem;
             }
         }
         #view-statistikk [data-stats-panel="sesongkaaringer"] .match-print-sheet-btn span {
@@ -7795,6 +7822,7 @@
                 radial-gradient(circle at 10% 55%, rgba(245, 197, 66, 0.12), transparent 32%),
                 linear-gradient(168deg, #1e5088 0%, #12386a 34%, #0a2448 68%, #040e1c 100%);
             border: 3.5px solid #f5c542;
+            border-radius: 1.25rem;
             box-shadow:
                 0 0 0 2px #0a1a30,
                 0 0 0 5px rgba(196, 146, 20, 0.55),
@@ -7802,25 +7830,11 @@
                 inset 0 3px 0 rgba(255, 255, 255, 0.28),
                 inset 0 -16px 36px rgba(0, 0, 0, 0.38);
             overflow: visible;
+            padding: 0.9rem 1.05rem 1.1rem;
             position: relative;
         }
         #view-statistikk .stats-kamp-collapsible-panel.is-game-card::before {
-            background: linear-gradient(
-                90deg,
-                transparent 0%,
-                rgba(255, 248, 220, 0.2) 18%,
-                #ffe08a 50%,
-                rgba(255, 248, 220, 0.2) 82%,
-                transparent 100%
-            );
-            box-shadow: 0 0 12px rgba(245, 197, 66, 0.45);
-            content: "";
-            height: 3.5px;
-            left: 8%;
-            pointer-events: none;
-            position: absolute;
-            right: 8%;
-            top: 0;
+            content: none;
         }
         #view-statistikk .stats-kamp-collapsible-panel.is-game-card.is-collapsed {
             background:
@@ -7832,28 +7846,7 @@
                 0 0 0 1px rgba(10, 26, 48, 0.85),
                 0 8px 20px rgba(2, 6, 23, 0.28),
                 inset 0 1px 0 rgba(255, 255, 255, 0.12);
-        }
-        #view-statistikk .stats-kamp-collapsible-panel.is-game-card.is-collapsed::before {
-            background: linear-gradient(
-                90deg,
-                transparent 0%,
-                rgba(255, 224, 138, 0.28) 50%,
-                transparent 100%
-            );
-            box-shadow: none;
-            height: 2px;
-            opacity: 0.65;
-        }
-        #view-statistikk .stats-kamp-collapsible-panel.is-game-card:is([data-stats-panel="kampdata"], [data-stats-panel="kampforkamp"], [data-stats-panel="kampstats"], [data-stats-panel="sesongkaaringer"], [data-stats-panel="spillerliste"], [data-stats-panel="aretskaaringer"], [data-stats-panel="halloffame"], [data-stats-panel="spillerutvikling"], [data-stats-panel="oppfolging"]),
-        #view-statistikk .stats-kamp-collapsible-panel.is-game-card.is-collapsed:is([data-stats-panel="kampdata"], [data-stats-panel="kampforkamp"], [data-stats-panel="kampstats"], [data-stats-panel="sesongkaaringer"], [data-stats-panel="spillerliste"], [data-stats-panel="aretskaaringer"], [data-stats-panel="halloffame"], [data-stats-panel="spillerutvikling"], [data-stats-panel="oppfolging"]) {
-            background:
-                linear-gradient(180deg, rgba(186, 214, 245, 0.12) 0%, rgba(50, 110, 180, 0.04) 18%, transparent 36%),
-                radial-gradient(circle at 100% 0%, rgba(245, 197, 66, 0.08), transparent 34%),
-                linear-gradient(180deg, #14528f 0%, #0e3a6c 20%, #0a2a50 52%, #081e3c 78%, #0c3058 100%);
-            box-shadow:
-                0 0 0 2px #0a1a30,
-                0 0 0 5px rgba(196, 146, 20, 0.55),
-                0 20px 40px rgba(2, 6, 23, 0.42);
+            padding: 0.4rem 0.85rem 0.32rem;
         }
         #view-statistikk .stats-clash-panel .match-bench-topline :is(.stats-clash-year, .stats-clash-count) {
             align-items: center;
@@ -16519,17 +16512,13 @@
             z-index: 2;
         }
         .match-bench-heading.stats-board-heading h3 {
-            color: #ffe9a8;
+            color: #fffdf5;
             font-size: clamp(1.32rem, 3.7vw, 1.58rem);
             font-weight: 950;
             letter-spacing: 0.08em;
             line-height: 1;
             margin: 0;
-            text-shadow:
-                0 1px 0 rgba(255, 253, 245, 0.28),
-                0 2px 0 rgba(10, 26, 48, 0.55),
-                0 3px 0 rgba(122, 86, 8, 0.35),
-                0 0 18px rgba(255, 214, 102, 0.28);
+            text-shadow: 0 1px 0 rgba(10, 26, 48, 0.4);
             text-transform: uppercase;
         }
         .stats-board-heading .stats-board-mark,
@@ -27537,7 +27526,7 @@
         .match-detail-page .match-summary-panel.is-game-card .match-bench-heading h3,
         :is(.match-detail-page, .training-session-page) .match-game-plan-panel.is-game-card .match-bench-heading h3,
         .match-detail-page .match-bench-panel.is-game-card .match-bench-heading h3 {
-            color: #ffe9a8;
+            color: #fffdf5;
             font-size: clamp(1.22rem, 3.4vw, 1.45rem);
             font-weight: 950;
             letter-spacing: 0.07em;
@@ -27709,7 +27698,7 @@
         }
         .match-detail-page .match-bench-panel.is-game-card .match-bench-heading h3,
         .match-detail-page .match-game-plan-panel.is-game-card .match-bench-heading h3 {
-            color: #ffe9a8;
+            color: #fffdf5;
             font-size: 1.16rem;
             letter-spacing: 0.04em;
             line-height: 1.15;
@@ -27818,7 +27807,7 @@
             position: absolute;
         }
         .match-detail-page .match-coach-notes-panel.is-game-card .match-bench-heading h3 {
-            color: #ffe9a8;
+            color: #fffdf5;
             font-size: 1.16rem;
             letter-spacing: 0.04em;
             line-height: 1.15;
@@ -28123,7 +28112,7 @@
         .match-detail-page .match-subs-panel.is-game-card .match-bench-heading h3,
         .match-detail-page .match-opponent-info-panel.is-game-card .match-bench-heading h3,
         .match-detail-page .match-summary-panel.is-game-card .match-bench-heading h3 {
-            color: #ffe9a8;
+            color: #fffdf5;
             font-size: 1.16rem;
             letter-spacing: 0.04em;
             line-height: 1.15;
@@ -28178,7 +28167,7 @@
             z-index: 3;
         }
         .match-detail-page .match-stats-panel.is-game-card .match-bench-heading h3 {
-            color: #ffe9a8;
+            color: #fffdf5;
             font-size: 1.16rem;
             letter-spacing: 0.04em;
             line-height: 1.15;
