@@ -392,15 +392,20 @@ function hjemTodayKey() {
     return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 }
 
-function hjemPlanDateLabel(dateStr) {
+function hjemPlanDateParts(dateStr) {
     const parts = String(dateStr || '').split('-').map(Number);
     const year = parts[0];
     const month = parts[1];
     const day = parts[2];
     const months = ['jan', 'feb', 'mars', 'apr', 'mai', 'juni', 'juli', 'aug', 'sep', 'okt', 'nov', 'des'];
-    if (!year || !month || !day || !months[month - 1]) return '';
-    const label = `${day}. ${months[month - 1]}`;
-    return year === new Date().getFullYear() ? label : `${label} ${year}`;
+    if (!year || !month || !day || !months[month - 1]) return null;
+    return {
+        day: String(day),
+        month: months[month - 1].slice(0, 3).toUpperCase(),
+        label: year === new Date().getFullYear()
+            ? `${day}. ${months[month - 1]}`
+            : `${day}. ${months[month - 1]} ${year}`
+    };
 }
 
 function hjemUpcomingYearPlan(limit = 3) {
@@ -717,14 +722,24 @@ window.renderHjemOperations = function() {
                     </span>
                 </p>
             </div>` : '';
-        const planRows = hjemUpcomingYearPlan(3).map(item => `
-            <button type="button" class="hjem-now-plan-row" data-dashboard-action="open-calendar-date" data-event-date="${escapeDashboardHtml(item.date)}">
-                <span class="hjem-now-plan-topline">
-                    <span class="hjem-now-plan-date">${escapeDashboardHtml(hjemPlanDateLabel(item.date))}</span>
-                    <span class="hjem-now-plan-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+        const planRows = hjemUpcomingYearPlan(3).map(item => {
+            const date = hjemPlanDateParts(item.date);
+            if (!date) return '';
+            const time = item.time ? escapeDashboardHtml(item.time) : '';
+            const label = `${date.label}${item.time ? `, ${item.time}` : ''}, ${item.title}`;
+            return `
+            <button type="button" class="hjem-now-plan-row" data-dashboard-action="open-calendar-date" data-event-date="${escapeDashboardHtml(item.date)}" aria-label="${escapeDashboardHtml(label)}">
+                <span class="hjem-now-plan-date" aria-hidden="true">
+                    <span class="hjem-now-plan-day">${escapeDashboardHtml(date.day)}</span>
+                    <span class="hjem-now-plan-month">${escapeDashboardHtml(date.month)}</span>
                 </span>
-                <span class="hjem-now-plan-title">${escapeDashboardHtml(item.title)}</span>
-            </button>`).join('');
+                <span class="hjem-now-plan-copy">
+                    <span class="hjem-now-plan-title">${escapeDashboardHtml(item.title)}</span>
+                    ${time ? `<span class="hjem-now-plan-time">${time}</span>` : ''}
+                </span>
+                <span class="hjem-now-plan-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+            </button>`;
+        }).join('');
         const planList = planRows ? `<div class="hjem-now-plan">${planRows}</div>` : '';
         nowSlot.innerHTML = `
             <section class="hjem-now" aria-label="Akkurat nå">

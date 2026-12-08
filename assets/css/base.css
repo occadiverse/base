@@ -1816,7 +1816,7 @@
             width: 100%;
         }
         .hjem-now-plan-row {
-            align-items: stretch;
+            align-items: center;
             appearance: none;
             background: rgba(8, 22, 48, 0.28);
             border: 1px solid rgba(245, 197, 66, 0.32);
@@ -1824,9 +1824,9 @@
             color: #fffdf5;
             cursor: pointer;
             display: flex;
-            flex-direction: column;
-            gap: 0.28rem;
-            padding: 0.7rem 0.8rem 0.75rem;
+            flex-direction: row;
+            gap: 0.65rem;
+            padding: 0.55rem 0.7rem 0.55rem 0.55rem;
             text-align: left;
             width: 100%;
         }
@@ -1838,25 +1838,44 @@
             outline: 2px solid #ffe08a;
             outline-offset: 2px;
         }
-        .hjem-now-plan-topline {
-            align-items: center;
-            display: flex;
-            gap: 0.55rem;
-            min-width: 0;
-            width: 100%;
-        }
         .hjem-now-plan-date {
-            color: #ffe08a;
+            align-items: center;
+            background: linear-gradient(180deg, #fff8e1 0%, #f5c542 48%, #b8840f 100%);
+            border-radius: 0.7rem;
+            box-shadow:
+                0 0 0 1.5px #6b4a0c,
+                0 3px 0 rgba(6, 16, 32, 0.75);
+            color: #1a1204;
+            display: flex;
+            flex: 0 0 auto;
+            flex-direction: column;
+            height: 2.85rem;
+            justify-content: center;
+            width: 2.7rem;
+        }
+        .hjem-now-plan-day {
+            font-size: 1.15rem;
+            font-weight: 950;
+            letter-spacing: 0;
+            line-height: 1;
+        }
+        .hjem-now-plan-month {
+            font-size: 0.62rem;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            line-height: 1.15;
+            text-transform: uppercase;
+        }
+        .hjem-now-plan-copy {
+            display: flex;
             flex: 1 1 auto;
-            font-size: 0.78rem;
-            font-weight: 800;
-            letter-spacing: 0.04em;
-            line-height: 1.2;
+            flex-direction: column;
+            gap: 0.12rem;
             min-width: 0;
-            text-align: left;
         }
         .hjem-now-plan-chevron {
             align-items: center;
+            align-self: center;
             color: #ffe08a;
             display: inline-flex;
             flex: 0 0 auto;
@@ -1864,12 +1883,19 @@
             line-height: 1;
         }
         .hjem-now-plan-title {
-            color: rgba(255, 253, 245, 0.92);
+            color: #fffdf5;
             font-size: 0.92rem;
-            font-weight: 700;
-            line-height: 1.3;
+            font-weight: 800;
+            line-height: 1.25;
             min-width: 0;
             text-align: left;
+        }
+        .hjem-now-plan-time {
+            color: rgba(255, 233, 168, 0.78);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            line-height: 1.2;
         }
         @media (min-width: 768px) {
             .hjem-now-plan {
