@@ -13,6 +13,48 @@
             logo: 'assets/img/clubs/baekkelaget-20260627.png'
         },
         {
+            id: 'brosundet',
+            name: 'FK Brosundet',
+            aliases: ['Brosundet', 'FK Brosundet'],
+            logo: 'assets/img/clubs/brosundet-20261209.png'
+        },
+        {
+            id: 'asker-2',
+            name: 'Asker 2',
+            aliases: ['Asker 2', 'Asker Fotball 2'],
+            logo: 'assets/img/clubs/asker-2-20261209.png'
+        },
+        {
+            id: 'rilindja',
+            name: 'Rilindja',
+            aliases: ['Rilindja', 'Rilindja IL', 'Rilindja IL Oslo'],
+            logo: 'assets/img/clubs/rilindja-20261209.png'
+        },
+        {
+            id: 'gruner',
+            name: 'Grüner',
+            aliases: ['Grüner', 'Gruner', 'Grüner B', 'Gruner B', 'Grüner Allianse'],
+            logo: 'assets/img/clubs/gruner-20261209.png'
+        },
+        {
+            id: 'ovrevoll-hosle',
+            name: 'Øvrevoll Hosle',
+            aliases: ['Øvrevoll Hosle', 'Ovrevoll Hosle', 'ØHIL', 'OHIL'],
+            logo: 'assets/img/clubs/ovrevoll-hosle-20261209.png'
+        },
+        {
+            id: 'manglerud-star',
+            name: 'Manglerud Star',
+            aliases: ['Manglerud Star', 'Manglerud Star 2', 'Manglerud Star Fotball'],
+            logo: 'assets/img/clubs/manglerud-star-20261209.png'
+        },
+        {
+            id: 'nih',
+            name: 'NIH',
+            aliases: ['NIH', 'Norges idrettshøgskole', 'Norges Idrettshøgskole'],
+            logo: 'assets/img/clubs/nih-20261209.png'
+        },
+        {
             id: 'furuset',
             name: 'Furuset IF',
             aliases: ['Furuset', 'Furuset IF', 'Furuset Fotball'],
@@ -52,7 +94,7 @@
         {
             id: 'frigg',
             name: 'Frigg Oslo FK',
-            aliases: ['Frigg', 'Frigg Oslo', 'Frigg Oslo FK', 'Frigg Fotballklubb'],
+            aliases: ['Frigg', 'Frigg 2', 'Frigg Oslo', 'Frigg Oslo FK', 'Frigg Fotballklubb'],
             logo: 'assets/img/clubs/frigg-20260627.png'
         },
         {

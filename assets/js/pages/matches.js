@@ -968,20 +968,27 @@ function buildMatchFixtureRowHtml(match, options = {}) {
         ? (match.time || '--:--')
         : data.displayedResult;
     const sideLabel = isUpcoming ? 'Avspark' : '';
+    const chipDay = String(data.day || '').replace(/\./g, '').replace(/^0(?=\d)/, '');
+    const chipMonth = String(data.month || '').replace(/\./g, '').slice(0, 3);
+    const weekday = String(data.weekday || '').replace(/\./g, '');
+    const venue = typeof getMatchVenue === 'function' ? getMatchVenue(match) : (match.venue === 'Hjemme' ? 'Hjemme' : 'Borte');
+    const metaText = [venue === 'Borte' ? 'Borte' : '', data.meta].filter(Boolean).join(' · ');
     return `
         <article class="match-fixture-row dashboard-click-card ${data.resultTone}" ${clickAttrs}>
             <div class="match-fixture-date" aria-hidden="true">
-                <span class="match-fixture-date-day">${escapeMatchHtml(data.day)}</span>
-                <span class="match-fixture-date-month">${escapeMatchHtml(data.month)}</span>
+                <span class="match-fixture-date-day">${escapeMatchHtml(chipDay)}</span>
+                <span class="match-fixture-date-month">${escapeMatchHtml(chipMonth)}</span>
             </div>
 
             <div class="match-fixture-main">
-                <span class="match-fixture-weekday">${escapeMatchHtml(data.weekday)}</span>
                 <span class="match-fixture-opponent-line">
                     ${opponentMarkHtml}
                     <span class="match-fixture-opponent">${escapeMatchHtml(match.opponent)}</span>
                 </span>
-                ${data.meta ? `<span class="match-fixture-meta">${escapeMatchHtml(data.meta)}</span>` : ''}
+                <span class="match-fixture-meta">
+                    ${weekday ? `<span class="match-fixture-weekday">${escapeMatchHtml(weekday)}</span>` : ''}
+                    ${metaText ? `<span class="match-fixture-meta-text">${escapeMatchHtml(metaText)}</span>` : ''}
+                </span>
             </div>
 
             <div class="match-fixture-side">

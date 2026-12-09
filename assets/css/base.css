@@ -11318,54 +11318,43 @@
         }
         .match-list-column .match-fixture-date,
         .match-list-mobile-card .match-fixture-date {
-            background: linear-gradient(180deg, rgba(18, 48, 88, 0.92) 0%, rgba(6, 22, 46, 0.95) 100%);
-            border: 2px solid rgba(255, 224, 138, 0.48);
-            border-radius: 0.8rem;
+            background: linear-gradient(180deg, #fff8e1 0%, #f5c542 48%, #b8840f 100%);
+            border: 0;
+            border-radius: 0.7rem;
             box-shadow:
-                0 2px 0 rgba(2, 6, 23, 0.45),
-                inset 0 1px 0 rgba(255, 253, 245, 0.18),
-                inset 0 -8px 14px rgba(2, 6, 23, 0.22);
-            gap: 0.12rem;
-            min-width: 3.25rem;
-            padding: 0.48rem 0.52rem 0.42rem;
+                0 0 0 1.5px #6b4a0c,
+                0 3px 0 rgba(6, 16, 32, 0.75);
+            color: #1a1204;
+            gap: 0;
+            height: 2.85rem;
+            min-width: 2.7rem;
+            padding: 0;
             position: relative;
+            width: 2.7rem;
         }
         .match-list-column .match-fixture-date::before,
         .match-list-mobile-card .match-fixture-date::before {
-            background: linear-gradient(
-                90deg,
-                transparent 0%,
-                rgba(255, 224, 138, 0.85) 22%,
-                #ffe08a 50%,
-                rgba(255, 224, 138, 0.85) 78%,
-                transparent 100%
-            );
-            box-shadow: 0 0 8px rgba(245, 197, 66, 0.35);
-            content: "";
-            height: 2px;
-            left: 12%;
-            pointer-events: none;
-            position: absolute;
-            right: 12%;
-            top: 0;
+            content: none;
         }
         .match-list-column .match-fixture-date-day,
         .match-list-mobile-card .match-fixture-date-day {
-            color: #fffdf5;
-            font-size: 1.28rem;
+            color: #1a1204;
+            font-size: 1.15rem;
             font-weight: 950;
-            letter-spacing: -0.02em;
+            letter-spacing: 0;
             line-height: 1;
-            text-shadow: 0 1px 0 rgba(2, 6, 23, 0.45);
+            text-shadow: none;
         }
         .match-list-column .match-fixture-date-month,
         .match-list-mobile-card .match-fixture-date-month {
-            color: #ffe08a;
-            font-size: 0.58rem;
-            font-weight: 950;
-            letter-spacing: 0.1em;
-            margin-top: 0.08rem;
-            text-shadow: 0 1px 0 rgba(2, 6, 23, 0.4);
+            color: #1a1204;
+            font-size: 0.62rem;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            line-height: 1.15;
+            margin-top: 0;
+            text-shadow: none;
+            text-transform: uppercase;
         }
         .match-list-column .match-fixture-chevron,
         .match-list-mobile-card .match-fixture-chevron {
@@ -11400,15 +11389,17 @@
         }
         .match-list-mobile-card .match-fixture-date {
             border-radius: 0.7rem;
-            min-width: 2.95rem;
-            padding: 0.38rem 0.4rem 0.34rem;
+            height: 2.85rem;
+            min-width: 2.7rem;
+            padding: 0;
+            width: 2.7rem;
         }
         .match-list-mobile-card .match-fixture-date-day {
-            font-size: 1.12rem;
+            font-size: 1.15rem;
         }
         .match-list-mobile-card .match-fixture-date-month {
-            font-size: 0.52rem;
-            margin-top: 0.06rem;
+            font-size: 0.62rem;
+            margin-top: 0;
         }
         .match-list-mobile-card .match-fixture-opponent {
             font-size: clamp(0.88rem, 2.2vw, 1.02rem);
@@ -11500,12 +11491,26 @@
             text-overflow: ellipsis;
             white-space: nowrap;
         }
-        /* Kamper-liste: dempet meta (Serie · bane) uten egen chip */
         .match-list-column .match-fixture-meta,
         .match-list-mobile-card .match-fixture-meta {
+            align-items: center;
             color: #d5e4f4;
+            display: flex;
             font-size: 0.64rem;
             font-weight: 700;
+            gap: 0.32rem;
+            overflow: hidden;
+        }
+        .match-list-column .match-fixture-meta .match-fixture-weekday,
+        .match-list-mobile-card .match-fixture-meta .match-fixture-weekday {
+            flex: 0 0 auto;
+        }
+        .match-list-column .match-fixture-meta-text,
+        .match-list-mobile-card .match-fixture-meta-text {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
         .match-fixture-side {
             align-items: flex-end;
