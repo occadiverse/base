@@ -150,8 +150,11 @@ window.activateDashboardCardFromKeyboard = function(event) {
 
 window.updateDashboard = function() {
     const matches = Array.isArray(window.activeMatches) ? window.activeMatches : [];
+    const today = hjemTodayKey();
     const upcoming = matches
         .filter((m) => {
+            const date = String(m.date || '').slice(0, 10);
+            if (!date || date < today) return false;
             const regularScore = typeof window.getMatchRegularScore === 'function'
                 ? window.getMatchRegularScore(m)
                 : window.parseScore(m.result);
