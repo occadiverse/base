@@ -1816,6 +1816,7 @@
             width: 100%;
         }
         .hjem-now-plan-row {
+            --note-wash: rgba(245, 197, 66, 0.22);
             align-items: center;
             appearance: none;
             background: rgba(8, 22, 48, 0.28);
@@ -1828,13 +1829,20 @@
             gap: 0.65rem;
             padding: 0.55rem 0.7rem 0.55rem 0.55rem;
             text-align: left;
+            transition: border-color 0.16s ease, filter 0.16s ease, background 0.16s ease;
             width: 100%;
         }
-        .hjem-now-plan-row:hover,
-        .hjem-now-plan-row:focus-visible {
+        .hjem-now-plan-row:hover {
+            background:
+                radial-gradient(ellipse 90% 70% at 50% 0%, var(--note-wash), transparent 62%),
+                linear-gradient(180deg, rgba(38, 74, 118, 0.98) 0%, rgba(20, 48, 84, 0.96) 100%);
             border-color: rgba(255, 224, 138, 0.8);
         }
+        .hjem-now-plan-row:active {
+            filter: brightness(0.94);
+        }
         .hjem-now-plan-row:focus-visible {
+            border-color: rgba(255, 224, 138, 0.8);
             outline: 2px solid #ffe08a;
             outline-offset: 2px;
         }
@@ -2441,7 +2449,7 @@
         }
         .hjem-metric-grid {
             display: grid;
-            gap: 0.45rem;
+            gap: 0;
             grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         }
         .hjem-metric:nth-child(1) {
@@ -2449,28 +2457,27 @@
             grid-row: 1;
         }
         .hjem-metric.is-record {
+            box-shadow: inset 0 1px 0 rgba(245, 197, 66, 0.48);
             grid-column: 1 / -1;
             grid-row: 2;
         }
         .hjem-metric:nth-child(3) {
+            box-shadow: inset 1px 0 0 rgba(245, 197, 66, 0.48);
             grid-column: 2;
             grid-row: 1;
         }
         .hjem-metric {
             align-items: center;
-            background: linear-gradient(180deg, rgba(18, 42, 72, 0.92) 0%, rgba(8, 24, 48, 0.88) 100%);
-            border: 1.5px solid rgba(245, 197, 66, 0.42);
-            border-radius: 0.7rem;
-            box-shadow:
-                0 3px 0 rgba(10, 26, 48, 0.85),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1),
-                inset 0 0 0 1px rgba(245, 197, 66, 0.08);
+            background: none;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
             display: flex;
             flex-direction: column;
             gap: 0.2rem;
             justify-content: center;
             min-width: 0;
-            padding: 0.62rem 0.4rem 0.55rem;
+            padding: 0.45rem 0.55rem 0.35rem;
             pointer-events: none;
             text-align: center;
         }
@@ -2560,6 +2567,10 @@
             .hjem-metric:nth-child(3) {
                 grid-column: auto;
                 grid-row: auto;
+            }
+            .hjem-metric.is-record,
+            .hjem-metric:nth-child(3) {
+                box-shadow: inset 1px 0 0 rgba(245, 197, 66, 0.48);
             }
         }
         .hjem-season {
