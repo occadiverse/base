@@ -6021,6 +6021,22 @@
             font-size: 0.68rem;
             line-height: 1;
         }
+        .hjem-page #hjem-hero-match-container > .match-detail-card.is-battle-hero .match-detail-type-chip {
+            background: none;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+            font-size: 1rem;
+            font-weight: 900;
+            height: auto;
+            letter-spacing: 0;
+            line-height: 1;
+            min-height: 0;
+            padding: 0;
+        }
+        .hjem-page #hjem-hero-match-container > .match-detail-card.is-battle-hero .match-detail-type-chip i {
+            display: none;
+        }
         :is(.match-detail-page > .match-detail-card, .hjem-page #hjem-hero-match-container > .match-detail-card.is-battle-hero, .training-session-page > .match-detail-card) .match-detail-crest,
         :is(.match-detail-page > .match-detail-card, .hjem-page #hjem-hero-match-container > .match-detail-card.is-battle-hero, .training-session-page > .match-detail-card) .match-detail-crest-opponent,
         :is(.match-detail-page > .match-detail-card, .hjem-page #hjem-hero-match-container > .match-detail-card.is-battle-hero, .training-session-page > .match-detail-card) .match-detail-crest-has-logo {

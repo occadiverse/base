@@ -192,7 +192,8 @@ window.updateDashboard = function() {
                     clickable: true,
                     showWatermark: true,
                     battleHero: true,
-                    showHeroNav: false
+                    showHeroNav: false,
+                    hideEdit: true
                 });
             }
             const heroCard = heroContainer.querySelector('.match-detail-card');
