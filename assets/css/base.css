@@ -33433,50 +33433,44 @@
         }
         .calendar-year-plan-date {
             align-items: center;
-            background: linear-gradient(180deg, rgba(18, 48, 88, 0.92) 0%, rgba(6, 22, 46, 0.95) 100%);
-            border: 2px solid rgba(255, 224, 138, 0.48);
+            background: linear-gradient(180deg, #fff8e1 0%, #f5c542 48%, #b8840f 100%);
+            border: 0;
             border-radius: 0.7rem;
             box-shadow:
-                0 2px 0 rgba(2, 6, 23, 0.45),
-                inset 0 1px 0 rgba(255, 253, 245, 0.18);
+                0 0 0 1.5px #6b4a0c,
+                0 3px 0 rgba(6, 16, 32, 0.75);
+            color: #1a1204;
             display: flex;
+            flex: 0 0 auto;
             flex-direction: column;
+            gap: 0;
+            height: 2.85rem;
             justify-content: center;
-            min-width: 2.95rem;
-            padding: 0.38rem 0.4rem 0.34rem;
+            min-width: 2.7rem;
+            padding: 0;
             position: relative;
+            width: 2.7rem;
         }
         .calendar-year-plan-date::before {
-            background: linear-gradient(
-                90deg,
-                transparent 0%,
-                rgba(255, 224, 138, 0.85) 22%,
-                #ffe08a 50%,
-                rgba(255, 224, 138, 0.85) 78%,
-                transparent 100%
-            );
-            content: "";
-            height: 2px;
-            left: 12%;
-            pointer-events: none;
-            position: absolute;
-            right: 12%;
-            top: 0;
+            content: none;
         }
         .calendar-year-plan-date-day {
-            color: #fffdf5;
-            font-size: 1.12rem;
+            color: #1a1204;
+            font-size: 1.15rem;
             font-weight: 950;
-            letter-spacing: -0.02em;
+            letter-spacing: 0;
             line-height: 1;
-            text-shadow: 0 1px 0 rgba(2, 6, 23, 0.45);
+            text-shadow: none;
         }
         .calendar-year-plan-date-month {
-            color: #ffe08a;
-            font-size: 0.52rem;
-            font-weight: 950;
-            letter-spacing: 0.1em;
-            margin-top: 0.06rem;
+            color: #1a1204;
+            font-size: 0.62rem;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            line-height: 1.15;
+            margin-top: 0;
+            text-shadow: none;
+            text-transform: uppercase;
         }
         .calendar-year-plan-main {
             display: flex;

@@ -1410,8 +1410,8 @@ function yearPlanDateParts(dateStr) {
     const date = parseCalendarDate(dateStr);
     if (Number.isNaN(date.getTime())) return { day: '--', month: '---', weekday: '' };
     return {
-        day: date.toLocaleDateString('no-NO', { day: '2-digit' }).replace('.', ''),
-        month: date.toLocaleDateString('no-NO', { month: 'short' }).replace('.', '').toUpperCase(),
+        day: date.toLocaleDateString('no-NO', { day: '2-digit' }).replace(/\./g, '').replace(/^0(?=\d)/, ''),
+        month: date.toLocaleDateString('no-NO', { month: 'short' }).replace(/\./g, '').slice(0, 3),
         weekday: date.toLocaleDateString('no-NO', { weekday: 'short' }).replace('.', '')
     };
 }
