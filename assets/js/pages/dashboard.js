@@ -327,26 +327,19 @@ window.updateHjemWidget = function() {
         const canOpenSession = isTraining || ne.type === 'Annet';
         const eventTypeLabel = isTraining ? 'Trening' : (ne.type || 'Aktivitet');
         const sessionStats = window.buildNextSessionAttendanceStats(ne);
-        /* Lang dato, samme formatter som sesongkortene. */
-        const dateLabel = hjemSeasonLongDate(ne.date) || 'Dato ikke satt';
+        const dateParts = String(ne.date || '').split('-');
+        const dateLabel = dateParts.length === 3 && dateParts[0]
+            ? `${dateParts[2]}.${dateParts[1]}.${dateParts[0].slice(2)}`
+            : 'Dato ikke satt';
         const timeLabel = ne.time || '--:--';
-        const locationLabel = ne.location || 'Ikke oppgitt';
+        const countdownLabel = hjemSessionCountdownLabel(ne.date, ne.time);
+        const locationLabel = ne.location || 'Ikke satt';
         const hasSessionAttendance = typeof window.hasRegisteredAttendance === 'function'
             ? window.hasRegisteredAttendance(ne.attendance)
             : false;
-        const sessionSeasonYear = typeof window.getExplicitActivitySeasonYear === 'function'
-            ? window.getExplicitActivitySeasonYear(ne)
-            : (typeof window.getActivitySeasonYear === 'function' ? window.getActivitySeasonYear(ne) : null);
         const sessionObligation = typeof window.getTrainingObligationLabel === 'function'
             ? window.getTrainingObligationLabel(ne)
             : '';
-        const obligationClass = sessionObligation === 'Obligatorisk'
-            ? ' is-mandatory'
-            : (sessionObligation === 'Frivillig' ? ' is-voluntary' : '');
-        const obligationHtml = sessionObligation
-            ? `<span class="hjem-status-chip${obligationClass}">${escapeDashboardHtml(sessionObligation)}</span>`
-            : '';
-        const sessionSeasonHtml = [sessionSeasonYear ? escapeDashboardHtml(String(sessionSeasonYear)) : '', obligationHtml].filter(Boolean).join(' · ');
 
         window._sessionInjuryPopupData = sessionStats.injuredReady.length ? sessionStats.injuredReady : [];
 
@@ -354,23 +347,46 @@ window.updateHjemWidget = function() {
             ? `data-dashboard-action="open-training-session" data-event-id="${escapeDashboardHtml(ne.id)}"`
             : `data-dashboard-action="open-calendar-date" data-event-date="${escapeDashboardHtml(ne.date)}"`;
 
-        const attendanceLine = hasSessionAttendance
-            ? `${sessionStats.møttOppAntall} påmeldt · ${['K', 'F', 'M', 'A'].map(letter => `${sessionStats.positionCounts[letter]}${letter}`).join(' - ')}`
+        const attendanceText = hasSessionAttendance
+            ? `${sessionStats.møttOppAntall} påmeldt`
             : 'Oppmøte ikke registrert';
-        const injuryLine = sessionStats.injuredReady.length
-            ? `<p class="hjem-session-injury"><span>${escapeDashboardHtml(sessionStats.injuredReady.length === 1 ? '1 skadet' : `${sessionStats.injuredReady.length} skadet`)}</span><button type="button" class="blknapp hjem-action" data-dashboard-action="session-injury" aria-label="Vis skadede på økten"><i class="fa-solid fa-user-injured" aria-hidden="true"></i></button></p>`
+        const injuryText = sessionStats.injuredReady.length === 1
+            ? '1 skadet'
+            : `${sessionStats.injuredReady.length} skadet`;
+        const injuryChip = sessionStats.injuredReady.length
+            ? `<button type="button" class="match-detail-battle-chip" data-dashboard-action="session-injury" aria-label="Vis skadede på økten"><i class="fa-solid fa-user-injured" aria-hidden="true"></i><span>${escapeDashboardHtml(injuryText)}</span></button>`
+            : '';
+        const obligationChip = sessionObligation
+            ? `<div class="match-detail-battle-chip" title="${escapeDashboardHtml(sessionObligation)}"><i class="fa-solid fa-flag" aria-hidden="true"></i><span>${escapeDashboardHtml(sessionObligation)}</span></div>`
             : '';
         sessionWidgetHtml = `
-            <article class="hjem-session-board h-full">
-                <p class="hjem-note-kicker">Neste økt</p>
-                <p class="hjem-lead">${escapeDashboardHtml(dateLabel)}</p>
-                <p class="hjem-session-time">${escapeDashboardHtml(timeLabel)}</p>
-                <p class="hjem-sub">${escapeDashboardHtml(eventTypeLabel)}</p>
-                ${sessionSeasonHtml ? `<p class="hjem-quiet">${sessionSeasonHtml}</p>` : ''}
-                <p class="hjem-quiet">${escapeDashboardHtml(attendanceLine)}</p>
-                <p class="hjem-quiet">${escapeDashboardHtml(locationLabel)}</p>
-                ${injuryLine}
-                <button type="button" class="blknapp hjem-action" ${cardActionAttrs} aria-label="Åpne økt"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i></button>
+            <article class="match-detail-card is-battle-hero hjem-has-plaque h-full hjem-card dashboard-click-card" ${cardActionAttrs} role="button" tabindex="0" aria-label="Neste økt ${escapeDashboardHtml(dateLabel)} ${escapeDashboardHtml(timeLabel)} ${escapeDashboardHtml(eventTypeLabel)}">
+                <span class="hjem-result-gem">Neste økt</span>
+                <div class="dashboard-next-match-watermark" aria-hidden="true"><i class="fa-solid fa-stopwatch"></i></div>
+                <div class="match-detail-card-top relative z-10">
+                    <div class="match-detail-meta">
+                        <i class="fa-regular fa-calendar-days" aria-hidden="true"></i>
+                        <span>${escapeDashboardHtml(dateLabel)}</span>
+                    </div>
+                    <div class="match-detail-top-chips">
+                        <div class="match-detail-chip match-detail-type-chip" aria-label="${escapeDashboardHtml(eventTypeLabel)}">
+                            <i class="fa-solid fa-stopwatch" aria-hidden="true"></i>
+                            <span>${escapeDashboardHtml(eventTypeLabel)}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="match-detail-battle relative z-10">
+                    <div class="match-detail-center match-detail-battle-center is-upcoming">
+                        <span class="match-detail-time match-detail-battle-clock">${escapeDashboardHtml(timeLabel)}</span>
+                        ${countdownLabel ? `<span class="match-detail-sub">${escapeDashboardHtml(countdownLabel)}</span>` : ''}
+                    </div>
+                    <div class="match-detail-battle-info">
+                        <div class="match-detail-battle-chip" title="${escapeDashboardHtml(locationLabel)}"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>${escapeDashboardHtml(locationLabel)}</span></div>
+                        <div class="match-detail-battle-chip" title="${escapeDashboardHtml(attendanceText)}"><i class="fa-solid fa-user-check" aria-hidden="true"></i><span>${escapeDashboardHtml(attendanceText)}</span></div>
+                        ${obligationChip}
+                        ${injuryChip}
+                    </div>
+                </div>
             </article>
         `;
     } else {
@@ -390,6 +406,22 @@ window.updateHjemWidget = function() {
 
 const HJEM_LEAGUE_TITLE = 'NFF 5.div. avd.2';
 const HJEM_CUP_TITLE = 'Obos Cup';
+
+function hjemSessionCountdownLabel(dateStr, timeStr) {
+    const parts = String(dateStr || '').split('-').map(Number);
+    if (parts.length < 3 || !parts[0] || !parts[1] || !parts[2]) return '';
+    const clock = String(timeStr || '').split(':').map(Number);
+    const target = new Date(parts[0], parts[1] - 1, parts[2], Number.isFinite(clock[0]) ? clock[0] : 0, Number.isFinite(clock[1]) ? clock[1] : 0);
+    const diffMs = target.getTime() - Date.now();
+    if (diffMs <= 0) return 'Nå';
+    const totalMin = Math.floor(diffMs / 60000);
+    const days = Math.floor(totalMin / (60 * 24));
+    const hours = Math.floor((totalMin % (60 * 24)) / 60);
+    if (days >= 1) return `Om ${days}d ${hours}t`;
+    const mins = totalMin % 60;
+    if (hours >= 1) return `Om ${hours}t ${mins}m`;
+    return `Om ${Math.max(mins, 1)}m`;
+}
 
 function hjemTodayKey() {
     const now = new Date();

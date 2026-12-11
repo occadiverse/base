@@ -1534,8 +1534,10 @@ window.renderYearPlan = function() {
         byYear.get(itemYear).push(item);
     });
 
+    const todayYear = new Date().getFullYear();
     const years = new Set([year, ...byYear.keys()]);
     list.innerHTML = [...years]
+        .filter((itemYear) => itemYear >= todayYear || itemYear === year)
         .sort((a, b) => a - b)
         .map(itemYear => renderYearPlanSection(itemYear, byYear.get(itemYear) || []))
         .join('');
