@@ -1651,6 +1651,150 @@
         .hjem-page #hjem-bottom-widgets {
             overflow: visible;
         }
+        .hjem-count-board {
+            background-color: #0b1f3d;
+            background-image:
+                linear-gradient(180deg, rgba(8, 22, 48, 0.34), rgba(8, 22, 48, 0.62)),
+                url("../img/hjem-now-diamonds.jpg");
+            background-position: center;
+            background-size: cover;
+            border: 3px solid #f5c542;
+            border-radius: 1.25rem;
+            box-shadow:
+                0 0 0 2px #0a1a30,
+                0 0 0 5px rgba(196, 146, 20, 0.45),
+                0 18px 36px rgba(2, 6, 23, 0.36);
+            margin-top: 0.35rem;
+            overflow: hidden;
+            padding: 1.35rem 1rem 1rem;
+            text-align: center;
+        }
+        .hjem-count-phase {
+            color: #ffe08a;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            margin: 0;
+            text-transform: uppercase;
+        }
+        .hjem-count-hero {
+            appearance: none;
+            background: transparent;
+            border: 0;
+            color: inherit;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0.35rem 0 0;
+            padding: 0;
+            width: 100%;
+        }
+        .hjem-count-hero:focus-visible,
+        .hjem-count-stop:focus-visible {
+            outline: 2px solid #ffe08a;
+            outline-offset: 3px;
+        }
+        .hjem-count-number {
+            color: #f5c542;
+            font-size: clamp(4.6rem, 12vw, 7.4rem);
+            font-weight: 950;
+            letter-spacing: -0.06em;
+            line-height: 0.86;
+            text-shadow: 0 3px 0 rgba(8, 16, 32, 0.45);
+        }
+        .hjem-count-label {
+            color: #fffdf5;
+            font-size: clamp(1.45rem, 3.4vw, 2.15rem);
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            line-height: 1.05;
+            margin-top: 0.35rem;
+        }
+        .hjem-count-when {
+            color: #fff6d6;
+            font-size: 1rem;
+            font-weight: 750;
+            margin-top: 0.7rem;
+        }
+        .hjem-count-note,
+        .hjem-count-empty {
+            color: rgba(255, 233, 168, 0.9);
+            font-size: 0.92rem;
+            font-weight: 650;
+            margin: 0.2rem 0 0;
+        }
+        .hjem-count-empty {
+            margin-top: 1rem;
+        }
+        .hjem-count-path {
+            display: grid;
+            gap: 0.65rem;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            list-style: none;
+            margin: 1.15rem 0 0;
+            padding: 0;
+        }
+        .hjem-count-stop {
+            align-items: center;
+            appearance: none;
+            background: rgba(8, 18, 36, 0.5);
+            border: 1px solid rgba(245, 197, 66, 0.3);
+            border-radius: 1rem;
+            color: inherit;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 0.28rem;
+            min-width: 0;
+            padding: 0.65rem 0.45rem 0.75rem;
+            width: 100%;
+        }
+        .hjem-count-stop.is-target {
+            border-color: #f5c542;
+        }
+        .hjem-count-icon {
+            display: block;
+            height: 4.4rem;
+            object-fit: contain;
+            width: 4.4rem;
+        }
+        .hjem-count-stop-date {
+            color: #ffe08a;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .hjem-count-stop strong {
+            color: #fffdf5;
+            font-size: 0.92rem;
+            font-weight: 850;
+            line-height: 1.2;
+            max-width: 100%;
+            overflow-wrap: anywhere;
+        }
+        .hjem-count-stop.is-target strong {
+            color: #f5c542;
+        }
+        @media (max-width: 767px) {
+            .hjem-count-board {
+                padding: 1.15rem 0.8rem 0.85rem;
+            }
+            .hjem-count-path {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .hjem-count-stop {
+                display: grid;
+                grid-template-columns: 4.4rem minmax(0, 1fr);
+                grid-template-rows: auto auto;
+                column-gap: 0.75rem;
+                text-align: left;
+            }
+            .hjem-count-icon {
+                grid-row: 1 / span 2;
+            }
+        }
         .hjem-result-board,
         .hjem-session-board,
         .hjem-pulse-board {

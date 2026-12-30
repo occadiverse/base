@@ -740,6 +740,159 @@ function hjemKeepInlineTokens(text) {
     );
 }
 
+function hjemFoldText(value) {
+    return String(value || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+}
+
+function hjemPlanCoveredByMatch(plan, matches) {
+    if (!plan) return false;
+    if (plan.matchId && matches.some(match => String(match.id) === String(plan.matchId))) return true;
+    const title = hjemFoldText(plan.title);
+    return matches.some(match => {
+        if (String(match.date || '').slice(0, 10) !== plan.date) return false;
+        const opponent = hjemFoldText(match.opponent);
+        const token = opponent.split(/\s+/).find(part => part.length > 2) || '';
+        return Boolean(token && title.includes(token));
+    });
+}
+
+function hjemJourneyKind(title, source) {
+    const text = hjemFoldText(title);
+    if (text.includes('kickoff')) return 'kickoff';
+    if (text.includes('seriestart')) return 'seriestart';
+    if (text.includes('ferie')) return 'ferie';
+    if (source === 'match' || text.includes('kamp')) return 'kamp';
+    if (source === 'training' || text.includes('trening')) return 'trening';
+    return 'annet';
+}
+
+function hjemJourneyIcon(kind) {
+    const icons = {
+        kickoff: 'assets/img/hjem-ikon-kickoff.jpg',
+        trening: 'assets/img/hjem-ikon-trening.jpg',
+        kamp: 'assets/img/hjem-ikon-kamp.jpg',
+        seriestart: 'assets/img/hjem-ikon-seriestart.jpg',
+        ferie: 'assets/img/hjem-ikon-ferie.jpg',
+        annet: 'assets/img/hjem-ikon-annet.jpg'
+    };
+    return icons[kind] || icons.annet;
+}
+
+function hjemDaysUntil(dateStr) {
+    const parts = String(dateStr || '').split('-').map(Number);
+    if (parts.length < 3 || !parts[0] || !parts[1] || !parts[2]) return null;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const target = new Date(parts[0], parts[1] - 1, parts[2]);
+    return Math.round((target.getTime() - today.getTime()) / 86400000);
+}
+
+function hjemWeekdayDate(dateStr) {
+    const parts = String(dateStr || '').split('-').map(Number);
+    if (parts.length < 3 || !parts[0] || !parts[1] || !parts[2]) return '';
+    const date = new Date(parts[0], parts[1] - 1, parts[2]);
+    const weekday = date.toLocaleDateString('nb-NO', { weekday: 'long' });
+    const month = date.toLocaleDateString('nb-NO', { month: 'long' });
+    const label = `${weekday} ${parts[2]}. ${month}`;
+    return label.charAt(0).toUpperCase() + label.slice(1);
+}
+
+function hjemShortStopDate(dateStr) {
+    const parts = String(dateStr || '').split('-').map(Number);
+    const months = ['jan', 'feb', 'mar', 'apr', 'mai', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'des'];
+    if (parts.length < 3 || !months[parts[1] - 1]) return '';
+    return `${parts[2]}. ${months[parts[1] - 1]}`;
+}
+
+function hjemJourneyItems(limit = 4) {
+    const today = hjemTodayKey();
+    const matches = (Array.isArray(window.activeMatches) ? window.activeMatches : []).filter(match => {
+        const date = String(match.date || '').slice(0, 10);
+        if (!date || date < today) return false;
+        const score = typeof window.getMatchRegularScore === 'function'
+            ? window.getMatchRegularScore(match)
+            : null;
+        return !score;
+    });
+    const items = [];
+
+    matches.forEach(match => {
+        const title = String(match.opponent || 'Kamp').trim() || 'Kamp';
+        items.push({
+            date: String(match.date || '').slice(0, 10),
+            time: String(match.time || '').trim(),
+            title,
+            note: '',
+            kind: 'kamp',
+            action: 'open-match',
+            matchId: match.id,
+            eventId: '',
+            sortTitle: title
+        });
+    });
+
+    (Array.isArray(window.activeEvents) ? window.activeEvents : []).forEach(event => {
+        const date = String(event.date || '').slice(0, 10);
+        if (!date || date < today) return;
+        const type = String(event.type || '').trim();
+        const title = type === 'Trening' ? 'Trening' : (String(event.title || type || 'Aktivitet').trim() || 'Aktivitet');
+        items.push({
+            date,
+            time: String(event.time || '').trim(),
+            title,
+            note: '',
+            kind: hjemJourneyKind(title, type === 'Trening' ? 'training' : 'event'),
+            action: (type === 'Trening' || type === 'Annet') ? 'open-training-session' : 'open-calendar-date',
+            matchId: '',
+            eventId: event.id || '',
+            sortTitle: title
+        });
+    });
+
+    (Array.isArray(window.yearPlanEvents) ? window.yearPlanEvents : [])
+        .map(item => typeof window.normalizeYearPlanItem === 'function' ? window.normalizeYearPlanItem(item) : null)
+        .filter(item => item && item.date >= today && !hjemPlanCoveredByMatch(item, matches))
+        .forEach(item => {
+            items.push({
+                date: item.date,
+                time: item.time || '',
+                title: item.title,
+                note: item.notes || '',
+                kind: hjemJourneyKind(item.title, 'plan'),
+                action: 'open-calendar-date',
+                matchId: '',
+                eventId: '',
+                sortTitle: item.title
+            });
+        });
+
+    return items
+        .sort((a, b) => a.date.localeCompare(b.date) || String(a.time).localeCompare(String(b.time)) || a.sortTitle.localeCompare(b.sortTitle, 'nb'))
+        .slice(0, limit);
+}
+
+function hjemJourneyActionAttrs(item) {
+    if (item.action === 'open-match') {
+        return `data-dashboard-action="open-match" data-match-id="${escapeDashboardHtml(item.matchId)}"`;
+    }
+    if (item.action === 'open-training-session' && item.eventId) {
+        return `data-dashboard-action="open-training-session" data-event-id="${escapeDashboardHtml(item.eventId)}"`;
+    }
+    return `data-dashboard-action="open-calendar-date" data-event-date="${escapeDashboardHtml(item.date)}"`;
+}
+
+function hjemCountdownCopy(item) {
+    const days = hjemDaysUntil(item.date);
+    const title = item.title;
+    if (days == null) return { count: '', label: title };
+    if (days <= 0) return { count: 'I dag', label: title };
+    if (days === 1) return { count: '1', label: `dag til ${title}` };
+    return { count: String(days), label: `dager til ${title}` };
+}
+
 window.renderHjemOperations = function() {
     const nowSlot = document.getElementById('hjem-now');
     const focusSlot = document.getElementById('hjem-coach-focus');
@@ -749,44 +902,37 @@ window.renderHjemOperations = function() {
     const year = model.activeYear;
 
     if (nowSlot) {
-        const startLine = model.trainingStart ? `
-            <div class="hjem-now-fact is-start">
-                <p class="hjem-now-fact-text">
-                    <span class="hjem-now-fact-line">
-                        <span class="hjem-note-gem is-blue hjem-now-gem" aria-hidden="true"><i class="fa-solid fa-calendar-check"></i></span>
-                        <span>${escapeDashboardHtml(model.trainingStart.shortText)}</span>
-                    </span>
-                </p>
-            </div>` : '';
-        const planRows = hjemUpcomingYearPlan(3).map(item => {
-            const date = hjemPlanDateParts(item.date);
-            if (!date) return '';
-            const time = item.time ? escapeDashboardHtml(item.time) : '';
-            const label = `${date.label}${item.time ? `, ${item.time}` : ''}, ${item.title}`;
+        const journey = hjemJourneyItems(4);
+        const next = journey[0] || null;
+        const countdown = next ? hjemCountdownCopy(next) : null;
+        const when = next
+            ? `${hjemWeekdayDate(next.date)}${next.time ? ` · ${next.time}` : ''}`
+            : '';
+        const stops = journey.map((item, index) => {
+            const label = `${hjemShortStopDate(item.date)}${item.time ? `, ${item.time}` : ''}, ${item.title}`;
             return `
-            <button type="button" class="hjem-now-plan-row" data-dashboard-action="open-calendar-date" data-event-date="${escapeDashboardHtml(item.date)}" aria-label="${escapeDashboardHtml(label)}">
-                <span class="hjem-now-plan-date" aria-hidden="true">
-                    <span class="hjem-now-plan-day">${escapeDashboardHtml(date.day)}</span>
-                    <span class="hjem-now-plan-month">${escapeDashboardHtml(date.month)}</span>
-                </span>
-                <span class="hjem-now-plan-copy">
-                    <span class="hjem-now-plan-title">${escapeDashboardHtml(item.title)}</span>
-                    ${time ? `<span class="hjem-now-plan-time">${time}</span>` : ''}
-                </span>
-                <span class="hjem-now-plan-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
-            </button>`;
+            <li>
+                <button type="button" class="hjem-count-stop${index === 0 ? ' is-target' : ''}" ${hjemJourneyActionAttrs(item)} aria-label="${escapeDashboardHtml(label)}">
+                    <img class="hjem-count-icon" src="${hjemJourneyIcon(item.kind)}" alt="">
+                    <span class="hjem-count-stop-date">${escapeDashboardHtml(hjemShortStopDate(item.date))}</span>
+                    <strong>${escapeDashboardHtml(item.title)}</strong>
+                </button>
+            </li>`;
         }).join('');
-        const planList = planRows ? `<div class="hjem-now-plan">${planRows}</div>` : '';
+        const hero = next ? `
+            <button type="button" class="hjem-count-hero" ${hjemJourneyActionAttrs(next)} aria-label="${escapeDashboardHtml(`${countdown.count} ${countdown.label}, ${when}`)}">
+                <span class="hjem-count-number">${escapeDashboardHtml(countdown.count)}</span>
+                <span class="hjem-count-label">${escapeDashboardHtml(countdown.label)}</span>
+                <span class="hjem-count-when">${escapeDashboardHtml(when)}</span>
+                ${next.note ? `<span class="hjem-count-note">${escapeDashboardHtml(next.note)}</span>` : ''}
+            </button>` : `
+            <p class="hjem-count-empty">Ingen kommende aktiviteter</p>`;
         nowSlot.innerHTML = `
             <section class="hjem-now" aria-label="Akkurat nå">
-                <article class="hjem-result-board">
-                    <span class="hjem-result-gem">Akkurat nå</span>
-                    <h2 class="hjem-now-phase">${escapeDashboardHtml(model.phase.title)}</h2>
-                    ${model.phase.detail ? `<p class="hjem-now-detail">${escapeDashboardHtml(model.phase.detail)}</p>` : ''}
-                    <div class="hjem-now-facts">
-                        ${startLine}
-                    </div>
-                    ${planList}
+                <article class="hjem-count-board">
+                    <p class="hjem-count-phase">${escapeDashboardHtml(model.phase.title)}</p>
+                    ${hero}
+                    ${stops ? `<ol class="hjem-count-path">${stops}</ol>` : ''}
                 </article>
             </section>`;
     }
