@@ -1729,35 +1729,51 @@
         }
         .hjem-count-path {
             display: grid;
-            gap: 0.65rem;
+            gap: 0.35rem;
             grid-template-columns: repeat(4, minmax(0, 1fr));
             list-style: none;
-            margin: 1.15rem 0 0;
+            margin: 1.25rem 0 0;
             padding: 0;
+            position: relative;
+        }
+        .hjem-count-path::before {
+            background: #f5c542;
+            content: "";
+            height: 2px;
+            left: 12.5%;
+            position: absolute;
+            right: 12.5%;
+            top: 2.35rem;
+        }
+        .hjem-count-path li {
+            min-width: 0;
+            position: relative;
+            z-index: 1;
         }
         .hjem-count-stop {
             align-items: center;
             appearance: none;
-            background: rgba(8, 18, 36, 0.5);
-            border: 1px solid rgba(245, 197, 66, 0.3);
-            border-radius: 1rem;
+            background: transparent;
+            border: 0;
+            border-radius: 0.8rem;
             color: inherit;
             cursor: pointer;
             display: flex;
             flex-direction: column;
-            gap: 0.28rem;
+            gap: 0.22rem;
             min-width: 0;
-            padding: 0.65rem 0.45rem 0.75rem;
+            padding: 0.15rem 0.35rem 0.35rem;
             width: 100%;
         }
-        .hjem-count-stop.is-target {
-            border-color: #f5c542;
-        }
         .hjem-count-icon {
+            clip-path: polygon(50% 2%, 93% 25%, 93% 75%, 50% 98%, 7% 75%, 7% 25%);
             display: block;
             height: 4.4rem;
             object-fit: contain;
+            position: relative;
+            transition: transform 160ms ease;
             width: 4.4rem;
+            z-index: 1;
         }
         .hjem-count-stop-date {
             color: #ffe08a;
@@ -1773,22 +1789,57 @@
             line-height: 1.2;
             max-width: 100%;
             overflow-wrap: anywhere;
+            transition: color 160ms ease;
         }
         .hjem-count-stop.is-target strong {
             color: #f5c542;
+        }
+        @media (hover: hover) {
+            .hjem-count-hero:hover .hjem-count-label,
+            .hjem-count-hero:hover .hjem-count-when {
+                color: #fff6d6;
+            }
+            .hjem-count-stop:hover .hjem-count-icon {
+                transform: translateY(-3px);
+            }
+            .hjem-count-stop:hover strong {
+                color: #fff6d6;
+            }
+            .hjem-count-stop.is-target:hover strong {
+                color: #ffe08a;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hjem-count-icon,
+            .hjem-count-stop strong {
+                transition: none;
+            }
+            .hjem-count-stop:hover .hjem-count-icon {
+                transform: none;
+            }
         }
         @media (max-width: 767px) {
             .hjem-count-board {
                 padding: 1.15rem 0.8rem 0.85rem;
             }
             .hjem-count-path {
+                gap: 0.85rem;
                 grid-template-columns: minmax(0, 1fr);
             }
+            .hjem-count-path::before {
+                bottom: 1.7rem;
+                height: auto;
+                left: 2.15rem;
+                right: auto;
+                top: 1.7rem;
+                width: 2px;
+            }
             .hjem-count-stop {
+                column-gap: 0.75rem;
                 display: grid;
                 grid-template-columns: 4.4rem minmax(0, 1fr);
                 grid-template-rows: auto auto;
-                column-gap: 0.75rem;
+                padding: 0;
                 text-align: left;
             }
             .hjem-count-icon {
