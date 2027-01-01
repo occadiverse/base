@@ -914,8 +914,10 @@ window.renderHjemOperations = function() {
             <li>
                 <button type="button" class="hjem-count-stop${index === 0 ? ' is-target' : ''}" ${hjemJourneyActionAttrs(item)} aria-label="${escapeDashboardHtml(label)}">
                     <img class="hjem-count-icon" src="${hjemJourneyIcon(item.kind)}" alt="">
-                    <span class="hjem-count-stop-date">${escapeDashboardHtml(hjemShortStopDate(item.date))}</span>
-                    <strong>${escapeDashboardHtml(item.title)}</strong>
+                    <span class="hjem-count-stop-copy">
+                        <span class="hjem-count-stop-date">${escapeDashboardHtml(hjemShortStopDate(item.date))}</span>
+                        <strong>${escapeDashboardHtml(item.title)}</strong>
+                    </span>
                 </button>
             </li>`;
         }).join('');

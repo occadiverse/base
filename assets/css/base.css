@@ -1775,6 +1775,9 @@
             width: 4.4rem;
             z-index: 1;
         }
+        .hjem-count-stop-copy {
+            display: contents;
+        }
         .hjem-count-stop-date {
             color: #ffe08a;
             font-size: 0.72rem;
@@ -1820,30 +1823,54 @@
         }
         @media (max-width: 767px) {
             .hjem-count-board {
-                padding: 1.15rem 0.8rem 0.85rem;
+                padding: 1.15rem 0.8rem 0.95rem;
             }
             .hjem-count-path {
-                gap: 0.85rem;
-                grid-template-columns: minmax(0, 1fr);
+                align-items: center;
+                display: flex;
+                flex-direction: column;
+                gap: 1.2rem;
             }
             .hjem-count-path::before {
-                bottom: 1.7rem;
-                height: auto;
-                left: 2.15rem;
-                right: auto;
-                top: 1.7rem;
+                content: none;
+            }
+            .hjem-count-path li {
+                width: min(100%, 17.5rem);
+            }
+            .hjem-count-path li:not(:last-child)::after {
+                background: #f5c542;
+                content: "";
+                height: 0.7rem;
+                left: 2.2rem;
+                position: absolute;
+                top: calc(100% + 0.25rem);
+                transform: translateX(-50%);
                 width: 2px;
+                z-index: 0;
             }
             .hjem-count-stop {
-                column-gap: 0.75rem;
+                align-items: center;
+                column-gap: 0.8rem;
                 display: grid;
                 grid-template-columns: 4.4rem minmax(0, 1fr);
-                grid-template-rows: auto auto;
-                padding: 0;
+                padding: 0.1rem 0;
                 text-align: left;
             }
             .hjem-count-icon {
-                grid-row: 1 / span 2;
+                grid-column: 1;
+                grid-row: auto;
+            }
+            .hjem-count-stop-copy {
+                display: flex;
+                flex-direction: column;
+                gap: 0.2rem;
+                grid-column: 2;
+                min-width: 0;
+            }
+            .hjem-count-stop-date {
+                color: rgba(255, 233, 168, 0.78);
+                font-size: 0.68rem;
+                letter-spacing: 0.06em;
             }
         }
         .hjem-result-board,
